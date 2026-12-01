@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Noto+Sans+Devanagari:wght@600&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy: #070B12;
+    --cyan: #35C8F0;
+    --cyan-soft: #7CE7FF;
+    --glass: rgba(255,255,255,0.06);
+    --line: rgba(255,255,255,0.12);
+    --muted: #93A0B5;
+    --paper: #F2EFE9;
+    --ink: #1C1B18;
+    --ink-soft: #5C574E;
+    --card: #ffffff;
+    --edge: #DDD6C8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #000; }
+  body { font-family: Manrope, "Segoe UI", sans-serif; }
+  section.phone {
+    display: none;
+    width: 1080px;
+    height: 1920px;
+    position: relative;
+    overflow: hidden;
+  }
+  section.phone:target { display: block; }
+  #signin:target, body:not(:has(:target)) #signin { display: block; }
+
+  .status {
+    height: 78px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 48px 12px;
+    font-weight: 600;
+    font-size: 32px;
+    letter-spacing: 0.2px;
+  }
+  .status .sys { display: flex; align-items: center; gap: 14px; }
+  .status svg { display: block; }
+
+  .header {
+    height: 112px;
+    display: flex;
+    align-items: center;
+    padding: 0 44px;
+    font-family: Sora, Manrope, sans-serif;
+    font-weight: 700;
+    font-size: 40px;
+  }
+
+  .tabs {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 168px;
+    background: var(--card);
+    display: flex;
+    padding: 18px 8px 36px;
+    border-top: 1px solid rgba(28,27,24,0.06);
+  }
+  .tabs span {
+    flex: 1;
+    text-align: center;
+    font-weight: 600;
+    font-size: 26px;
+    color: var(--ink-soft);
+    padding-top: 28px;
+  }
+  .tabs span.on { color: var(--ink); }
+  .tabs span.on::before {
+    content: "";
+    display: block;
+    width: 10px; height: 10px;
+    border-radius: 99px;
+    background: var(--ink);
+    margin: 0 auto 12px;
+  }
+  .tabs span:not(.on)::before {
+    content: "";
+    display: block;
+    width: 10px; height: 10px;
+    border-radius: 99px;
+    background: #C9C3B8;
+    margin: 0 auto 12px;
+  }
+
+  .paper { background: var(--paper); color: var(--ink); }
+  .paper .status, .paper .header { color: var(--ink); background: var(--paper); }
+
+  .content { padding: 8px 44px 0; display: flex; flex-direction: column; gap: 28px; }
+
+  .chips { display: flex; gap: 18px; }
+  .chip {
+    height: 96px;
+    padding: 0 36px;
+    border-radius: 999px;
+    background: var(--card);
+    display: inline-flex;
+    align-items: center;
+    font-weight: 600;
+    font-size: 32px;
+    color: var(--ink);
+  }
+  .chip.on { background: var(--ink); color: #fff; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .stat {
+    background: var(--card);
+    border-radius: 44px;
+    padding: 32px 32px 28px;
+    min-height: 196px;
+  }
+  .stat em {
+    display: block;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 30px;
+    color: var(--ink-soft);
+  }
+  .stat strong {
+    display: block;
+    margin-top: 10px;
+    font-family: Sora, Manrope, sans-serif;
+    font-weight: 800;
+    font-size: 64px;
+    letter-spacing: -1px;
+  }
+  .stat small {
+    display: block;
+    margin-top: 4px;
+    font-size: 26px;
+    color: var(--ink-soft);
+  }
+
+  .btn {
+    height: 112px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 34px;
+  }
+  .btn.dark { background: var(--ink); color: #fff; }
+  .btn.outline { background: var(--card); color: var(--ink); border: 2px solid var(--edge); }
+  .btn.cyan { background: var(--cyan); color: var(--navy); }
+
+  .card {
+    background: var(--card);
+    border-radius: 44px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .card h2 {
+    margin: 0;
+    font-family: Sora, Manrope, sans-serif;
+    font-weight: 700;
+    font-size: 40px;
+  }
+  .card p { margin: 0; color: var(--ink-soft); font-size: 32px; line-height: 1.35; }
+  .row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+  .mini {
+    height: 72px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: var(--paper);
+    display: inline-flex;
+    align-items: center;
+    font-weight: 600;
+    font-size: 24px;
+    color: var(--ink);
+  }
+
+  /* sign in */
+  #signin { background: var(--navy); }
+  #signin .status { color: #fff; }
+  .glow {
+    position: absolute;
+    width: 760px; height: 760px;
+    border-radius: 50%;
+    left: 50%; top: 180px;
+    transform: translateX(-50%);
+    background: rgba(53,200,240,0.16);
+    filter: blur(8px);
+  }
+  .glass {
+    position: relative;
+    margin: 250px 44px 0;
+    padding: 52px 48px 48px;
+    border-radius: 64px;
+    background: var(--glass);
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .lang {
+    align-self: flex-end;
+    color: var(--cyan);
+    font-family: "Noto Sans Devanagari", Manrope, sans-serif;
+    font-weight: 600;
+    font-size: 34px;
+  }
+  .glass h1 {
+    margin: 0;
+    font-family: Sora, Manrope, sans-serif;
+    font-weight: 800;
+    font-size: 92px;
+    color: var(--cyan-soft);
+    letter-spacing: -1.5px;
+  }
+  .sub { margin: -8px 0 0; color: var(--muted); font-size: 34px; line-height: 1.4; }
+  .field label {
+    display: block;
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 30px;
+    margin-bottom: 16px;
+  }
+  .field .box {
+    height: 120px;
+    border-radius: 36px;
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,0.04);
+    color: #fff;
+    font-size: 40px;
+    display: flex;
+    align-items: center;
+    padding: 0 36px;
+  }
+  .links { color: var(--cyan-soft); font-weight: 600; font-size: 34px; }
+</style>
+</head>
+<body>
+
+<section class="phone" id="signin">
+  <div class="status">
+    <span>9:41</span>
+    <span class="sys">
+      <svg width="34" height="28" viewBox="0 0 34 28" fill="none"><path d="M17 24.5a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4Z" fill="#fff"/><path d="M8.2 17.2a12.6 12.6 0 0 1 17.6 0" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M3 11.4a20 20 0 0 1 28 0" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+      <svg width="46" height="26" viewBox="0 0 46 26"><rect x="1" y="1" width="38" height="24" rx="5" stroke="#fff" stroke-width="2.4"/><rect x="4.5" y="4.5" width="28" height="17" rx="2" fill="#fff"/><rect x="41" y="8" width="3.5" height="10" rx="1.2" fill="#fff"/></svg>
+    </span>
+  </div>
+  <div class="glow"></div>
+  <div class="glass">
+    <div class="lang">हिंदी</div>
+    <h1>Sign in</h1>
+    <p class="sub">We will send a 6-digit code on WhatsApp.</p>
+    <div class="field">
+      <label>Mobile number</label>
+      <div class="box">98765 43210</div>
+    </div>
+    <div class="btn cyan">Send code</div>
+    <div class="links">New here? Create account</div>
+    <div class="links">Use email and password</div>
+  </div>
+</section>
+
+<section class="phone paper" id="home">
+  <div class="status">
+    <span>9:41</span>
+    <span class="sys">
+      <svg width="34" height="28" viewBox="0 0 34 28" fill="none"><path d="M17 24.5a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4Z" fill="#1C1B18"/><path d="M8.2 17.2a12.6 12.6 0 0 1 17.6 0" stroke="#1C1B18" stroke-width="3" stroke-linecap="round"/><path d="M3 11.4a20 20 0 0 1 28 0" stroke="#1C1B18" stroke-width="3" stroke-linecap="round"/></svg>
+      <svg width="46" height="26" viewBox="0 0 46 26"><rect x="1" y="1" width="38" height="24" rx="5" stroke="#1C1B18" stroke-width="2.4"/><rect x="4.5" y="4.5" width="28" height="17" rx="2" fill="#1C1B18"/><rect x="41" y="8" width="3.5" height="10" rx="1.2" fill="#1C1B18"/></svg>
+    </span>
+  </div>
+  <div class="header">Home</div>
+  <div class="content">
+    <div class="chips">
+      <div class="chip on">Mira Cafe</div>
+      <div class="chip">North Kitchen</div>
+    </div>
+    <div class="grid">
+      <div class="stat"><em>Today's orders</em><strong>12</strong></div>
+      <div class="stat"><em>Today's feedback</em><strong>4</strong></div>
+      <div class="stat"><em>Today's scans</em><strong>38</strong></div>
+      <div class="stat"><em>Plan</em><strong>GROWTH</strong><small>ACTIVE</small></div>
+    </div>
+    <div class="btn dark">Tap page</div>
+    <div class="btn outline">Orders</div>
+    <div class="btn outline">Menu</div>
+    <div class="btn outline">Feedback</div>
+  </div>
+  <div class="tabs">
+    <span class="on">Home</span>
+    <span>Orders</span>
+    <span>Menu</span>
+    <span>Feedback</span>
+    <span>More</span>
+  </div>
+</section>
+
+<section class="phone paper" id="orders">
+  <div class="status">
+    <span>9:41</span>
+    <span class="sys">
+      <svg width="34" height="28" viewBox="0 0 34 28" fill="none"><path d="M17 24.5a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4Z" fill="#1C1B18"/><path d="M8.2 17.2a12.6 12.6 0 0 1 17.6 0" stroke="#1C1B18" stroke-width="3" stroke-linecap="round"/><path d="M3 11.4a20 20 0 0 1 28 0" stroke="#1C1B18" stroke-width="3" stroke-linecap="round"/></svg>
+      <svg width="46" height="26" viewBox="0 0 46 26"><rect x="1" y="1" width="38" height="24" rx="5" stroke="#1C1B18" stroke-width="2.4"/><rect x="4.5" y="4.5" width="28" height="17" rx="2" fill="#1C1B18"/><rect x="41" y="8" width="3.5" height="10" rx="1.2" fill="#1C1B18"/></svg>
+    </span>
+  </div>
+  <div class="header">Orders</div>
+  <div class="content">
+    <div class="chips">
+      <div class="chip">Products</div>
+      <div class="chip on">Orders</div>
+      <div class="chip">Feedback</div>
+    </div>
+    <div class="card">
+      <h2>#1042</h2>
+      <p>Asha Verma · ₹240 · PREPARING</p>
+      <p>1 Masala chai, 1 Veg puff</p>
+      <div class="row">
+        <div class="mini">ACCEPTED</div>
+        <div class="mini">PREPARING</div>
+        <div class="mini">READY</div>
+        <div class="mini">COMPLETED</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>#1041</h2>
+      <p>Rahul Mehta · ₹180 · ACCEPTED</p>
+      <p>2 Filter coffee</p>
+      <div class="row">
+        <div class="mini">ACCEPTED</div>
+        <div class="mini">PREPARING</div>
+        <div class="mini">READY</div>
+        <div class="mini">COMPLETED</div>
+      </div>
+    </div>
+  </div>
+  <div class="tabs">
+    <span>Home</span>
+    <span class="on">Orders</span>
+    <span>Menu</span>
+    <span>Feedback</span>
+    <span>More</span>
+  </div>
+</section>
+
+<section class="phone paper" id="feedback">
+  <div class="status">
+    <span>9:41</span>
+    <span class="sys">
+      <svg width="34" height="28" viewBox="0 0 34 28" fill="none"><path d="M17 24.5a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4Z" fill="#1C1B18"/><path d="M8.2 17.2a12.6 12.6 0 0 1 17.6 0" stroke="#1C1B18" stroke-width="3" stroke-linecap="round"/><path d="M3 11.4a20 20 0 0 1 28 0" stroke="#1C1B18" stroke-width="3" stroke-linecap="round"/></svg>
+      <svg width="46" height="26" viewBox="0 0 46 26"><rect x="1" y="1" width="38" height="24" rx="5" stroke="#1C1B18" stroke-width="2.4"/><rect x="4.5" y="4.5" width="28" height="17" rx="2" fill="#1C1B18"/><rect x="41" y="8" width="3.5" height="10" rx="1.2" fill="#1C1B18"/></svg>
+    </span>
+  </div>
+  <div class="header">Feedback</div>
+  <div class="content">
+    <div class="card">
+      <h2>Asha Verma · 5</h2>
+      <p>Quick service and the chai was perfect.</p>
+    </div>
+    <div class="card">
+      <h2>Rahul Mehta · 4</h2>
+      <p>Loved the seating. Will come again.</p>
+    </div>
+    <div class="card">
+      <h2>Neha Shah · 5</h2>
+      <p>The QR on the table made it easy to leave a review.</p>
+    </div>
+  </div>
+  <div class="tabs">
+    <span>Home</span>
+    <span>Orders</span>
+    <span>Menu</span>
+    <span class="on">Feedback</span>
+    <span>More</span>
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600&family=Sora:wght@800&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; }
+  .banner {
+    width: 1024px;
+    height: 500px;
+    background: #070B12;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    padding: 0 72px;
+    box-sizing: border-box;
+  }
+  .glow {
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    left: -40px;
+    top: -40px;
+    background: rgba(53, 200, 240, 0.22);
+  }
+  img {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    border-radius: 64px;
+  }
+  .copy { position: relative; }
+  h1 {
+    margin: 0;
+    font-family: Sora, sans-serif;
+    font-weight: 800;
+    font-size: 92px;
+    color: #7CE7FF;
+    letter-spacing: -2px;
+  }
+  p {
+    margin: 12px 0 0;
+    font-family: Manrope, sans-serif;
+    font-weight: 600;
+    font-size: 36px;
+    color: #F2EFE9;
+  }
+</style>
+</head>
+<body>
+  <div class="banner" id="banner">
+    <div class="glow"></div>
+    <img src="icon-512.png" alt="" />
+    <div class="copy">
+      <h1>QR24x7</h1>
+      <p>Scan. Tap. Grow.</p>
+    </div>
+  </div>
+</body>
+</html>
